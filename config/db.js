@@ -1,12 +1,25 @@
+
 const mongoose = require("mongoose");
 
 const connectDB = async () => {
     try {
-        const conn = await mongoose.connect(process.env.MONGO_URI);
-        console.log(`MongoDB conectado: ${conn.connection.host}`);
+        const mongoURI = process.env.MONGO_URI;
+
+        if (!mongoURI) {
+            throw new Error("La variable MONGO_URI no está definida.");
+        }
+
+        const connection = await mongoose.connect(mongoURI);
+
+        console.log(
+            `MongoDB conectado correctamente: ${connection.connection.host}`
+        );
+
+        return connection;
+
     } catch (error) {
-        console.error(`Error al conectar a MongoDB: ${error.message}`);
-        process.exit(1);
+        console.error("Error al conectar con MongoDB:", error.message);
+        throw error;
     }
 };
 
