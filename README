@@ -1,0 +1,451 @@
+# 💰 FinanzApp Backend
+
+Backend de la aplicación web **FinanzApp**, desarrollado para gestionar usuarios, transacciones financieras y cálculos de balance mediante una API REST.
+
+Este repositorio contiene exclusivamente el **backend** de FinanzApp y se encuentra separado del repositorio de la interfaz de la aplicación.
+
+## 🔗 Repositorios del proyecto
+
+- **Backend:** `finanzappbackend`
+- **Frontend:** `finanzapp`
+
+El frontend consume los servicios expuestos por este backend mediante solicitudes HTTP.
+
+---
+
+## 🚀 Características principales
+
+El backend proporciona servicios para:
+
+- 🔐 Autenticación de usuarios.
+- 👤 Gestión de usuarios.
+- 💰 Registro de transacciones.
+- 📋 Consulta de transacciones.
+- 📊 Cálculo de ingresos.
+- 📉 Cálculo de gastos.
+- 💵 Cálculo del balance financiero.
+- 🗄️ Persistencia de información en MongoDB.
+- 🌐 Comunicación mediante una API REST.
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+- **Node.js**
+- **Express 5**
+- **MongoDB**
+- **Mongoose**
+- **CORS**
+- **dotenv**
+- **Nodemon** para desarrollo
+
+Las dependencias del proyecto se encuentran definidas en `package.json`.
+
+---
+
+## 📂 Estructura del proyecto
+
+```text
+finanzappbackend/
+│
+├── config/
+│   └── Configuración de la aplicación
+│
+├── controllers/
+│   └── Lógica de control de las funcionalidades
+│
+├── models/
+│   └── Modelos utilizados para la gestión de datos
+│
+├── routes/
+│   └── Rutas de la API
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── server.js
+```
+
+El archivo `server.js` es el punto de entrada principal del backend.
+
+---
+
+## 📋 Requisitos
+
+Para ejecutar el proyecto localmente se requiere:
+
+- Node.js instalado.
+- npm.
+- MongoDB.
+- Git.
+
+---
+
+## 📥 Instalación
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/JcarolinaC/finanzappbackend.git
+```
+
+Ingresar a la carpeta:
+
+```bash
+cd finanzappbackend
+```
+
+Instalar las dependencias:
+
+```bash
+npm install
+```
+
+---
+
+## ⚙️ Variables de entorno
+
+El backend utiliza `dotenv` para cargar las variables de configuración desde un archivo `.env`.
+
+Crear un archivo:
+
+```text
+.env
+```
+
+y configurar la conexión a MongoDB:
+
+```env
+MONGO_URI=mongodb://localhost:27017/finanzapp
+```
+
+> La variable `MONGO_URI` debe contener la dirección de la instancia de MongoDB utilizada por el proyecto.
+
+Para un entorno de producción se debe utilizar la URI correspondiente al servidor de MongoDB utilizado para el despliegue.
+
+---
+
+## ▶️ Ejecución del proyecto
+
+### Modo desarrollo
+
+El proyecto incluye un script `dev` utilizando Nodemon.
+
+Ejecutar:
+
+```bash
+npm run dev
+```
+
+Esto permite reiniciar automáticamente el servidor cuando se realizan cambios en los archivos.
+
+### Modo normal
+
+Para iniciar el servidor utilizando Node.js:
+
+```bash
+npm start
+```
+
+El servidor se ejecuta en:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## 🗄️ Base de datos
+
+El backend utiliza **MongoDB** como sistema de almacenamiento y **Mongoose** para realizar la conexión y trabajar con los modelos.
+
+La conexión se realiza mediante:
+
+```env
+MONGO_URI=mongodb://localhost:27017/finanzapp
+```
+
+La aplicación utiliza modelos para representar la información almacenada en MongoDB.
+
+### Usuario
+
+El modelo de usuario maneja información como:
+
+```text
+email
+password
+```
+
+### Transacción
+
+El modelo de transacción maneja:
+
+```text
+tipo
+categoria
+monto
+fecha
+```
+
+Los tipos de transacción utilizados son:
+
+```text
+ingreso
+gasto
+```
+
+---
+
+# 🔌 API
+
+El backend expone diferentes endpoints para que el frontend pueda comunicarse con el servidor.
+
+## 🔐 Login
+
+### POST
+
+```text
+/api/login
+```
+
+Permite validar las credenciales de un usuario.
+
+Ejemplo de solicitud:
+
+```json
+{
+  "email": "usuario@email.com",
+  "password": "123456"
+}
+```
+
+Respuesta exitosa:
+
+```json
+{
+  "mensaje": "Login exitoso"
+}
+```
+
+Si las credenciales no son válidas, el servidor devuelve un error indicando que las credenciales son incorrectas.
+
+---
+
+## ➕ Registrar una transacción
+
+### POST
+
+```text
+/api/transacciones
+```
+
+Permite registrar una nueva transacción financiera.
+
+Ejemplo:
+
+```json
+{
+  "tipo": "gasto",
+  "categoria": "Transporte",
+  "monto": 25000,
+  "fecha": "2026-11-07"
+}
+```
+
+Respuesta:
+
+```json
+{
+  "mensaje": "Transacción guardada"
+}
+```
+
+---
+
+## 📋 Obtener transacciones
+
+### GET
+
+```text
+/api/transacciones
+```
+
+Devuelve las transacciones almacenadas en MongoDB.
+
+Ejemplo de respuesta:
+
+```json
+[
+  {
+    "tipo": "gasto",
+    "categoria": "Transporte",
+    "monto": 25000,
+    "fecha": "2026-11-07"
+  }
+]
+```
+
+---
+
+## 💰 Obtener balance
+
+### GET
+
+```text
+/api/balance
+```
+
+Calcula los ingresos, gastos y balance general registrados en el sistema.
+
+Ejemplo de respuesta:
+
+```json
+{
+  "ingresos": 1000000,
+  "gastos": 350000,
+  "balance": 650000
+}
+```
+
+El balance se calcula mediante:
+
+```text
+Balance = Ingresos - Gastos
+```
+
+---
+
+## 🔄 Comunicación con el frontend
+
+La arquitectura del proyecto está separada en dos repositorios:
+
+```text
+┌──────────────────────┐
+│       FRONTEND       │
+│      FinanzApp       │
+└──────────┬───────────┘
+           │
+           │ HTTP / API REST
+           ▼
+┌──────────────────────┐
+│       BACKEND        │
+│   Node.js + Express  │
+└──────────┬───────────┘
+           │
+           │ Mongoose
+           ▼
+┌──────────────────────┐
+│       MongoDB        │
+│      FinanzApp       │
+└──────────────────────┘
+```
+
+El frontend realiza solicitudes HTTP a los endpoints del backend para consultar o registrar información.
+
+En desarrollo local, el backend se encuentra disponible en:
+
+```text
+http://localhost:3000
+```
+
+Por lo tanto, las solicitudes del frontend deben dirigirse al servidor correspondiente.
+
+---
+
+## 🧪 Prueba rápida del backend
+
+Después de ejecutar:
+
+```bash
+npm start
+```
+
+debe aparecer en la consola un mensaje similar a:
+
+```text
+🚀 Servidor corriendo en http://localhost:3000
+```
+
+También debe establecerse correctamente la conexión con MongoDB.
+
+Cuando la conexión es exitosa, el servidor muestra:
+
+```text
+✔ Conectado a MongoDB
+```
+
+De esta manera se puede comprobar que tanto el servidor como la conexión a la base de datos están funcionando.
+
+---
+
+## 🌐 Despliegue
+
+Para desplegar el backend en un servicio de hosting compatible con Node.js se debe configurar:
+
+### Build / instalación
+
+```bash
+npm install
+```
+
+### Comando de inicio
+
+```bash
+npm start
+```
+
+El proveedor de hosting debe tener configurada la variable de entorno:
+
+```text
+MONGO_URI
+```
+
+con la URI de la base de datos MongoDB utilizada en producción.
+
+> No se debe publicar información sensible como credenciales de MongoDB dentro del código fuente o del repositorio.
+
+---
+
+## 🔐 Configuración y seguridad
+
+Las variables de entorno deben mantenerse fuera del repositorio.
+
+El archivo:
+
+```text
+.env
+```
+
+debe estar incluido en `.gitignore`.
+
+Para producción se recomienda:
+
+- Utilizar variables de entorno.
+- Utilizar una conexión segura a MongoDB.
+- No publicar credenciales.
+- Implementar mecanismos seguros para el almacenamiento de contraseñas.
+- Configurar correctamente CORS para permitir únicamente los orígenes necesarios.
+- Utilizar HTTPS en producción.
+
+---
+
+## 👥 Integrantes
+
+**Proyecto universitario FinanzApp**
+
+- **Ismael Alexander Carvajal Gonzalez**
+- **Jenny Carolina Ceballos Giraldo**
+
+---
+
+## 📌 Estado del proyecto
+
+Backend funcional para la gestión de usuarios, transacciones y balance financiero de FinanzApp.
+
+El proyecto se encuentra desarrollado como una API independiente que permite la comunicación con la aplicación frontend.
+
+---
+
+## 📄 Licencia
+
+Proyecto desarrollado con fines académicos.
