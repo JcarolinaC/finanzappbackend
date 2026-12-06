@@ -1,17 +1,37 @@
+
 const express = require("express");
 const router = express.Router();
+
+const verificarToken = require("../middleware/authMiddleware");
+
 const {
     crearTransaccion,
     obtenerTransacciones,
     obtenerTransaccion,
     actualizarTransaccion,
-    eliminarTransaccion
+    eliminarTransaccion,
+    obtenerBalance
 } = require("../controllers/transaccionController");
 
-router.post("/", crearTransaccion);      // Crear
-router.get("/", obtenerTransacciones);   // Obtener todas
-router.get("/:id", obtenerTransaccion);  // Obtener una
-router.put("/:id", actualizarTransaccion); // Editar
-router.delete("/:id", eliminarTransaccion); // Eliminar
+// Todas las rutas requieren autenticación
+router.use(verificarToken);
+
+// Crear transacción
+router.post("/", crearTransaccion);
+
+// Consultar transacciones
+router.get("/", obtenerTransacciones);
+
+// Consultar balance
+router.get("/balance", obtenerBalance);
+
+// Consultar una transacción
+router.get("/:id", obtenerTransaccion);
+
+// Actualizar transacción
+router.put("/:id", actualizarTransaccion);
+
+// Eliminar transacción
+router.delete("/:id", eliminarTransaccion);
 
 module.exports = router;
